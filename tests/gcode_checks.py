@@ -40,8 +40,10 @@ def inspect(g,ef,p,q,f,pa):
  # existing later-layer temperatures (without a second host-level START_PRINT).
  if f['name'].split(' @',1)[0] in ('Z-PLA','Z-PLA Pro','Generic PLA'):
   normal_hot=float(f['nozzle_temperature'][0]);normal_bed=float(f['hot_plate_temp'][0])
-  if (f['nozzle_temperature_initial_layer'],f['hot_plate_temp_initial_layer'])!=(['230'],['70']):
-   errors.append('PLA initial layer temperature profile')
+  material=f['name'].split(' @',1)[0]
+  initial_targets=(['220'],['65']) if material=='Generic PLA' else (['230'],['70'])
+  if (f['nozzle_temperature_initial_layer'],f['hot_plate_temp_initial_layer'])!=initial_targets:
+   errors.append('PLA initial layer temperature profile: expected '+str(initial_targets))
   after=commands[max(0,start+1):]
   def found_heater_codes(codes,target):
    for command in after:
