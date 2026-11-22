@@ -1,6 +1,6 @@
 {
   "baseline_commit": "18d68bb161631004e6909a0f7585fe552b15b302",
-  "scope": "R7.10: correct four gold corner pads using 210mm measured inner-edge spacing in X and Y. Four 60mm pads lie physically 15..75 or 285..345 mm; cropped to 300x305 print texture, rear gold pads contact y=0 without a silver gap. Centre pad stays 50mm. No STL, native 140 JSON profiles, 300x305 printable area, Klipper, G-code, print materials or other settings altered.",
+  "scope": "R7.11: Four Generic PLA initial-layer nozzle targets change from 230 to 220C, and all six initial-layer bed plate targets per nozzle change from 70 to 65C. Subsequent Generic PLA remains 210C / 60C. Z-PLA, Z-PLA Pro, all other filament/process/machine JSON, 300x305 print area, physical bed model, Klipper, printer G-code and raft process parameters are unchanged.",
   "sha256": {
     "Zortrax/filament/Generic ABS @Zortrax M300 0.2.json": "e3d9507a370b526df6b02d42ca30683e2359b6f3ae1df4b1ce8bbd51b03ccb5b",
     "Zortrax/filament/Generic ABS @Zortrax M300 0.3.json": "ca86e7c206d8c4189dc1f6ac5f1e34792ae3c724e0caa7d9fb40550202d3d253",
@@ -22,10 +22,10 @@
     "Zortrax/filament/Generic PETG @Zortrax M300 0.3.json": "3b6469c1304f7b87f8be7881ca95e4a0f48b8e9834e1f0d8c22b8c505c0459a9",
     "Zortrax/filament/Generic PETG @Zortrax M300 0.4.json": "8ceaec87da0bfe618a8d72e47c1679c8b59aae76e77b36fa552f704ab4e5a5b7",
     "Zortrax/filament/Generic PETG @Zortrax M300 0.6.json": "e0095ae1230ec107778269066b7841cb89eb9b6f8fac16f37bded0f105a782d0",
-    "Zortrax/filament/Generic PLA @Zortrax M300 0.2.json": "669c721ad1c0d1c24ef49cdc1b249682f057f1d325f6ffd119c5f17bfa9b2904",
-    "Zortrax/filament/Generic PLA @Zortrax M300 0.3.json": "c621df2336df478a821c5e4f06b45407449f798383be9dec31268daf79f55345",
-    "Zortrax/filament/Generic PLA @Zortrax M300 0.4.json": "fae954282ee2bf69ebedd1055c3fd6d843239775427ee5ca95f41bcbeb7bcf2d",
-    "Zortrax/filament/Generic PLA @Zortrax M300 0.6.json": "d28a18d742c9bfe4eb347f3af8580013bfd04de74a9f41990ef4175346f3f0cf",
+    "Zortrax/filament/Generic PLA @Zortrax M300 0.2.json": "1c4f05b1ddc240599021d698e5aea182ae0a326eb2b6b64cf3555f1211a27c34",
+    "Zortrax/filament/Generic PLA @Zortrax M300 0.3.json": "82a03b991ace7d95de3477f922635ee796d93bf6397177b9ef4d5354341bf48b",
+    "Zortrax/filament/Generic PLA @Zortrax M300 0.4.json": "a8372b194a3cd02c7f39de16fcfdcb23e514eec56913aedc83c92decedd85a7a",
+    "Zortrax/filament/Generic PLA @Zortrax M300 0.6.json": "cc389c9790584740f4c24416aa747598f25d7308264a8972479a706db319abe2",
     "Zortrax/filament/Generic TPU @Zortrax M300 0.2.json": "66593e866191cc1fd4404ba5e816e19a1020e0f7611d4b3b710b13e26272909d",
     "Zortrax/filament/Generic TPU @Zortrax M300 0.3.json": "2fadc589861741164b84299854499f2a7471353c3fd66f95bd55fcd0f1eaf223",
     "Zortrax/filament/Generic TPU @Zortrax M300 0.4.json": "cd3ba7e5818b97aa9db84d90f614d2f67a8fe85ac748711cbbc12860746eb9f8",
@@ -143,7 +143,7 @@
     "Zortrax/process/0.42mm SuperDraft @Zortrax M300 Classic 0.6 nozzle.json": "9f834ca69353c6586cc71ecb26ecc06211712a12fde22d79813b3db4a13f7fc8",
     "Zortrax.json": "3bc51dc0fc89d4ecbcb9ef598ff0f13cef25ebb1daf0ce54cdc40d25dbe0e1d8"
   },
-  "current_revision": "R7.10",
+  "current_revision": "R7.11",
   "previous_release_baseline_commit": "18d68bb161631004e6909a0f7585fe552b15b302",
   "first_layer_change": {
     "materials": [
@@ -280,5 +280,23 @@
     "screw_centre_edge_offset_mm": 6,
     "has_true_hex_socket": true,
     "outer_zone_color_limitation": "Stock Orca model rendered dark regardless of STL data; no 15% tint achievable in stock Orca without modifying renderer."
+  },
+  "generic_pla_first_layer_change": {
+    "date": "2026-11-22",
+    "variants": [
+      "0.2",
+      "0.3",
+      "0.4",
+      "0.6"
+    ],
+    "previous_first_layer_nozzle_c": 230,
+    "previous_first_layer_bed_c": 70,
+    "new_first_layer_nozzle_c": 220,
+    "new_first_layer_bed_c": 65,
+    "later_layers_nozzle_c": 210,
+    "later_layers_bed_c": 60,
+    "profiles_changed": 4,
+    "raft_process_changed": false,
+    "host_changed": false
   }
 }

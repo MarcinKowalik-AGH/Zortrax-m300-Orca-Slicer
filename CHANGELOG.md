@@ -1,5 +1,13 @@
 # Current release notes
 
+## R7.11 — Generic PLA first-layer 220°C / 65°C, detachable raft setup (22 November 2026)
+
+As requested, **all four Generic PLA filament profiles** (0.2, 0.3, 0.4, 0.6 mm) now request **220°C nozzle and 65°C bed** on the first deposited layer, compared with the previous **230°C / 70°C**. This updates `nozzle_temperature_initial_layer` plus the six build-plate `*_plate_temp_initial_layer` keys per profile. The normal **210°C / 60°C** targets remain unchanged, as do Z-PLA, Z-PLA Pro and the other 98 filament profiles. No printer or process settings, Klipper host, MCU or G-code macros changed.
+
+The **2-layer raft remains enabled** in existing process presets. For easy post-print separation between **raft and object**, adjust `raft_contact_distance` through Process → Support → Raft. The 0.20 mm Standard process for a 0.4 mm nozzle currently uses 0.15 mm; the suggested first test is 0.20 mm in a **user process copy**, followed by a cautiously larger value only if needed. The slicer can quantize the contact gap to layer-height multiples, so preview the actual slice and test physically. No universal raft-contact gap has been imposed across 30 process presets. [Detailed raft guide](docs/RAFT_SETUP_M300.md).
+
+Updated 104-row filament table, source mapping documentation, regression tests, profile baseline and SHA256 manifest. The R7.10 360 × 360 × 3 mm visual bed, gold pad geometry, X=300 / Y=305 print bounds, periphery model, connector, and service-only Y=315 mm remain untouched.
+
 ## R7.10 — gold pads with measured 210 mm inner gap; no rear white strip (17 November 2026)
 
 The operator measured a **210 mm free distance between inner edges** of the four 60 × 60 mm golden corner pads, on both X and Y. The pads are now symmetrically located 15 mm from the physical 360 mm sheet edges: X/Y 15…75 and 285…345 mm. This replaces screenshot-guessed pad offsets from R7.9. The 50 × 50 mm centre pad remains unchanged.

@@ -44,7 +44,13 @@ During the 11 November 2026 trial, the host reported a Z-PLA **210°C nozzle / 5
 
 The minimum is **40°C on the first layer** and **35°C on later layers**, applied **only if a preset was colder**. This changes Z-SEMIFLEX (10/10 → 40/35°C), Z-GLASS (30/30 → 40/35°C) and Z-PETG (30/30 → 40/35°C), for every nozzle variant. Z-PHA (55/55°C), Generic TPU (50/50°C), Z-FLEX (50/50°C), Z-ASA Pro (65/65°C) and Z-ULTRAT Plus (100/100°C) retain their previous, higher temperatures. **All nozzle temperatures remain unchanged.** This is not an OEM calibration; do not use it to infer physical adhesion or safe material behavior.
 
-### R7.2 PLA first-layer targets (12 filament presets)
+### R7.11: Generic PLA first-layer adjustment (22 November 2026)
+
+The four Generic PLA presets for 0.2 / 0.3 / 0.4 / 0.6 mm nozzles have been changed from **230°C / 70°C** to **220°C nozzle / 65°C bed** on the first deposited layer. Following layers are **210°C / 60°C**; all other filament and machine settings are unchanged. **Z-PLA / Z-PLA Pro retain the 230°C / 70°C R7.2 first-layer values.**
+
+With a two-layer raft, this "first layer" is the first layer of the **raft on the perforated bed**. To make the **raft separate from the model**, tune `raft_contact_distance` in a **copy of the Process** (Support → Raft) rather than the filament or machine settings. See [raft separation guide](RAFT_SETUP_M300.md).
+
+### R7.2 PLA first-layer targets (historical 12 filament presets)
 
 The first deposited layer requests **230°C at the nozzle and 70°C at the bed** for **Z-PLA, Z-PLA Pro and Generic PLA**, each offered with nozzle variants 0.2, 0.3, 0.4 and 0.6 mm. Only `nozzle_temperature_initial_layer` and the six corresponding `*_plate_temp_initial_layer` settings were changed. Later layers keep their previous filament-specific settings: **Z-PLA 210°C/30°C**, except the 0.4 mm Z-PLA profile **210°C/50°C**; **Z-PLA Pro 207°C/30°C**; **Generic PLA 210°C/60°C**.
 

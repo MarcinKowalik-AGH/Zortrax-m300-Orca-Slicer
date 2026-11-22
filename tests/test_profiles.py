@@ -35,7 +35,19 @@ class CurrentProfileTests(unittest.TestCase):
   for name in ('Z-PLA','Z-PLA Pro','Generic PLA'):
    for nozzle in ('0.2','0.3','0.4','0.6'):
     x=next(r for r in self.tables['filaments'] if r['filament']==name+' @Zortrax M300 '+nozzle)
-    self.assertEqual((x['initial_hotend_c'],x['initial_bed_c']),('230','70'))
+    expected=('220','65') if name=='Generic PLA' else ('230','70')
+    self.assertEqual((x['initial_hotend_c'],x['initial_bed_c']),expected)
+    if name=='Generic PLA':
+     self.assertEqual((x['hotend_c'],x['bed_c']),('210','60'))
+     f=json.loads((ROOT/'profiles/Zortrax/filament'/('Generic PLA @Zortrax M300 '+nozzle+'.json')).read_text())
+     first={k:v for k,v in f.items() if k.endswith('_plate_temp_initial_layer')}
+     regular={k:v for k,v in f.items() if k.endswith('_plate_temp')}
+     self.assertEqual(len(first),6)
+     self.assertTrue(all(v==['65'] for v in first.values()))
+     self.assertEqual(len(regular),6)
+     self.assertTrue(all(v==['60'] for v in regular.values()))
+     self.assertEqual(f['nozzle_temperature_initial_layer'],['220'])
+     self.assertEqual(f['nozzle_temperature'],['210'])
  def test_only_below_floor_materials_are_raised(self):
   changed=('Z-SEMIFLEX','Z-GLASS','Z-PETG')
   preserved={'Z-PHA':'55','Generic TPU':'50','Z-FLEX':'50','Z-ASA Pro':'65','Z-ULTRAT Plus':'100'}

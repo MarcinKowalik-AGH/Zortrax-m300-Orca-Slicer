@@ -1,6 +1,6 @@
 # Zortrax M300 Classic — OrcaSlicer
 
-**Current profiles: R7.10 · Target slicer: OrcaSlicer 2.5.0 · Current release only.**
+**Current profiles: R7.11 · Target slicer: OrcaSlicer 2.5.0 · Current release only.**
 
 Native system profiles for the **Zortrax M300 Classic with the project's Klipper port**. This community integration uses recovered Z-SUITE data and explicit engineering adaptations; it is not an official Zortrax Orca release, or an OEM-firmware/M300 Plus/M300 Dual/Inventure preset.
 
@@ -116,18 +116,26 @@ Choose the same material, then copy the old project's actual infill density/patt
 
 **Preserved:** Z-PHA 55/55°C; Generic TPU 50/50°C; Z-FLEX 50/50°C; Z-ASA Pro 65/65°C; Z-ULTRAT Plus 100/100°C. All hotend temperatures, other filaments, all process parameters and the R7.2 PLA experiment remain unchanged. The 40/35°C minimum is an unvalidated operator-requested trial, not a manufacturer-certified setting.
 
+## R7.11 — Generic PLA first layer: 220°C / 65°C
+
+The four native **Generic PLA @Zortrax M300** filament profiles (0.2 / 0.3 / 0.4 / 0.6 mm) now use **220°C nozzle** and **65°C bed on the first deposited layer**, instead of 230°C / 70°C. Subsequent layers remain at **210°C nozzle and 60°C bed**. All six first-layer build-plate temperature selectors were updated consistently. **Z-PLA and Z-PLA Pro are unchanged**, as are flow, retraction, pressure advance, processes, MCU and Klipper.
+
+With the standard two-layer raft, the first deposited layer is **raft**, not the model's first layer. For easier separation *between raft and model*, use the **Process → Support → Raft → Contact Z distance** setting, not a filament temperature or a model Z-offset. The current 0.20mm Standard process for a 0.4mm nozzle uses **2 raft layers**, **0.15mm contact distance** and **60% raft first-layer density**. Start with a user copy and test 0.20mm contact gap; if unchanged, test a modest increase after checking the sliced preview, since Orca may round raft gaps to layer-height increments. Avoid changing the stock process for every filament until the result is physically verified.
+
+See [raft separation and calibration guide](docs/RAFT_SETUP_M300.md). These PLA values are an operator-requested trial, not an OEM/material-manufacturer qualification.
+
 ## R7.2: increased PLA first-layer temperatures
 
-To test first-layer adhesion, **all 12 Z-PLA, Z-PLA Pro and Generic PLA profiles** (nozzles 0.2 / 0.3 / 0.4 / 0.6 mm) now request **230°C nozzle and 70°C bed on the first layer only**. Every other printing setting, including later-layer temperatures, extrusion, retraction, fan behavior, raft and process speeds, is unchanged.
+The historical R7.2 experiment originally set **all 12 Z-PLA, Z-PLA Pro and Generic PLA** profiles to **230°C nozzle / 70°C bed** for the first layer. **R7.11 supersedes this value for Generic PLA only**, leaving the Z-PLA and Z-PLA Pro families at R7.2 values. Every other printing setting, including later-layer temperatures, extrusion, retraction, fan behavior, raft and process speeds, is unchanged.
 
 | Filament | First layer (nozzle / bed) | Later layers (nozzle / bed) |
 |---|---|---|
 | Z-PLA, 0.4 mm nozzle | **230 / 70°C** | **210 / 50°C** |
 | Z-PLA, 0.2/0.3/0.6 mm | **230 / 70°C** | **210 / 30°C** |
 | Z-PLA Pro, all four nozzle variants | **230 / 70°C** | **207 / 30°C** |
-| Generic PLA, all four nozzle variants | **230 / 70°C** | **210 / 60°C** |
+| Generic PLA, all four nozzle variants | **220 / 65°C (R7.11)** | **210 / 60°C** |
 
-The archived Z-SUITE record for Z-PLA remains 210/30°C; the prior 0.4 mm bed override of 50°C also remains for subsequent layers. **230/70°C is a requested, unvalidated trial**, not a Zortrax or generic PLA manufacturer's recommendation. Verify the spool's maximum nozzle temperature and watch adhesion, extrusion and warping. Save and re-slice existing projects; an already-generated G-code file will not change.
+The archived Z-SUITE record for Z-PLA remains 210/30°C; the prior 0.4 mm bed override of 50°C also remains for subsequent layers. **These are requested, unvalidated first-layer trials**, not a Zortrax or generic PLA manufacturer's recommendation. Verify the spool's maximum nozzle temperature and watch adhesion, extrusion and warping. Save and re-slice existing projects; an already-generated G-code file will not change.
 
 `M83`, `START_PRINT`/`END_PRINT`/`PAUSE`, `MESH=AUTO` and **PA=0 pending calibration** remain unchanged. The separate [Klipper project](https://github.com/MarcinKowalik-AGH/Zortrax-m300-Klipper) owns homing, PC7 contact release, Z range and mesh compensation. No purge lines are relocated.
 

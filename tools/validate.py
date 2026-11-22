@@ -14,7 +14,7 @@ def validate(root=ROOT):
  current=json.loads((root/'CURRENT.json').read_text());v=json.loads((root/'profiles/Zortrax.json').read_text());baseline=json.loads((root/'evidence/PROFILE_BASELINE.json').read_text())
  ps={str(p.relative_to(root/'profiles')):hashlib.sha256(p.read_bytes()).hexdigest() for p in (root/'profiles').rglob('*.json')}
  assert ps==baseline['sha256'],'Preset bytes differ from the reviewed unchanged machine/filament/process data baseline'
- assert current['profile_revision']=='R7.10' and len(ps)==140 and v['version']==current['vendor_version']=='02.05.00.12'
+ assert current['profile_revision']=='R7.11' and len(ps)==140 and v['version']==current['vendor_version']=='02.05.00.12'
  assert [len(v[k]) for k in ('machine_model_list','machine_list','process_list','filament_list')]==[1,4,30,104]
  bed_model=json.loads((root/'profiles/Zortrax/machine/Zortrax M300 Classic.json').read_text())
  assert bed_model['bed_texture']=='model/Zortrax_M300_Classic_bed.svg'
@@ -112,11 +112,13 @@ def validate(root=ROOT):
       ('Z-PLA Pro','207','30'),
       ('Generic PLA','210','60')):
    f=filaments[material+' @Zortrax M300 '+d]
-   assert f['nozzle_temperature_initial_layer']==['230']
+   requested_first_nozzle='220' if material=='Generic PLA' else '230'
+   requested_first_bed='65' if material=='Generic PLA' else '70'
+   assert f['nozzle_temperature_initial_layer']==[requested_first_nozzle]
    assert f['nozzle_temperature']==[old_nozzle]
    assert f['hot_plate_temp']==[old_bed]
    initial_plate_keys=[k for k in f if k.endswith('_plate_temp_initial_layer')]
-   assert len(initial_plate_keys)==6 and all(f[k]==['70'] for k in initial_plate_keys)
+   assert len(initial_plate_keys)==6 and all(f[k]==[requested_first_bed] for k in initial_plate_keys)
    regular_plate_keys=[k for k in f if k.endswith('_plate_temp') and not k.endswith('_plate_temp_initial_layer')]
    assert len(regular_plate_keys)==6 and all(f[k]==[old_bed] for k in regular_plate_keys)
  # Only three materials have bed temperatures raised to the new minimum.

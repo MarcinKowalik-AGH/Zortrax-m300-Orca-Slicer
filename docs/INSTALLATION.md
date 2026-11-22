@@ -30,9 +30,15 @@ python3 "$HOME/Zortrax-m300-Orca-Slicer/install.py" --apply
 
 The installer validates the target environment and creates a reversible backup. It does **not** rewrite `OrcaSlicer.conf` or activate printer subscriptions behind the user's back. The optional `--archive-offline --apply` mode must not be used until the new profiles have been tested in Orca.
 
+## R7.11 Generic PLA and raft
+
+This release changes **Generic PLA first-layer targets to 220°C nozzle / 65°C bed** for all four nozzle variants. Normal-layer targets remain 210°C / 60°C. Use the exact **system** filament profile after updating and restart OrcaSlicer to discard cached preset data.
+
+The existing 2-layer raft is intentionally preserved. To reduce bonding between the raft and the model, open **Process → Support → Raft → Contact Z distance**, save a **user copy** of the process, and follow the [raft guide](RAFT_SETUP_M300.md). The stock 0.4mm Standard process has a 0.15mm stored gap; this is not a guarantee of easy detachment.
+
 ## Automatic Zortrax M300 bed appearance
 
-**R7.9 fixes the exterior Allen bolts** (16 around the full 360 mm sheet, at approximately 6 mm from each edge, with recessed hex sockets) and an installer issue: repeating `install.py --apply` on identical files now leaves the generated `system/Zortrax.opc` cache intact instead of creating a pointless backup. Expect a `Profile revision: R7.9` line and positive `Files to write` counts on the first update; a second identical run should report **0 files to write and 0 items to archive**.
+**R7.9 fixes the exterior Allen bolts** (16 around the full 360 mm sheet, at approximately 6 mm from each edge, with recessed hex sockets) and an installer issue: repeating `install.py --apply` on identical files now leaves the generated `system/Zortrax.opc` cache intact instead of creating a pointless backup. Expect a `Profile revision: R7.11` line and positive `Files to write` counts on the first update; a second identical run should report **0 files to write and 0 items to archive**.
 
 **Important:** the requested **15% darker exclusion region** appears in the full-size SVG *reference diagram only*. The standard Orca 2.5 renderer gives external STL surfaces a hardcoded dark gray color, which the profile cannot override. The 300 × 305 mm safe printing polygon is left untouched. A true per-printer tint would require modifying OrcaSlicer's source application, not simply the preset.
 
